@@ -1,0 +1,241 @@
+/* From Uiverse.io by ilkhoeri - https://uiverse.io/ilkhoeri/rare-treefrog-60
+   MIT License, Copyright (c) ilkhoeri (ilkhoeri) */
+.uv-login-card {
+  --uv-p: 32px;
+  --uv-input-px: 0.75rem;
+  --uv-input-py: 0.65rem;
+  --uv-submit-h: 44px;
+  --uv-blind-w: 64px;
+  --uv-space-y: 0.5rem;
+  width: 380px;
+  max-width: 100%;
+  min-height: 560px;
+  border-radius: 20px;
+  background: white;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--uv-p);
+  box-shadow: 0 28px 90px rgb(5 20 48 / 32%);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+}
+.uv-login-card .uv-login-avatar {
+  --uv-avatar: 154px;
+  order: 0;
+  width: var(--uv-avatar);
+  min-width: var(--uv-avatar);
+  max-width: var(--uv-avatar);
+  height: var(--uv-avatar);
+  min-height: var(--uv-avatar);
+  max-height: var(--uv-avatar);
+  border: 1px solid #d7e2ef;
+  border-radius: 9999px;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 2;
+  perspective: 80px;
+  position: relative;
+  margin: 0 auto 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f8ff;
+  --uv-svg: calc(var(--uv-avatar) - 10px);
+}
+.uv-login-card .uv-login-avatar svg {
+  position: absolute;
+  transition: transform 0.2s ease-in, opacity 0.1s;
+  transform-origin: 50% 100%;
+  height: var(--uv-svg);
+  width: var(--uv-svg);
+  pointer-events: none;
+}
+.uv-login-card .uv-login-avatar svg#uv-login-monkey { z-index: 1; }
+.uv-login-card .uv-login-avatar svg#uv-login-hands {
+  z-index: 2;
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--uv-avatar) / 1.25)) rotateX(-21deg);
+}
+.uv-login-avatar::before {
+  content: "";
+  border-radius: 45%;
+  width: calc(var(--uv-svg) / 3.889);
+  height: calc(var(--uv-svg) / 5.833);
+  border: 0;
+  border-bottom: calc(var(--uv-svg) * (4 / 100)) solid #3c302a;
+  bottom: 20%;
+  position: absolute;
+  transition: all 0.2s ease;
+  z-index: 3;
+}
+.uv-login-blind:checked ~ .uv-login-avatar::before {
+  width: calc(var(--uv-svg) * (9 / 100));
+  height: 0;
+  border-radius: 50%;
+  border-bottom: calc(var(--uv-svg) * (10 / 100)) solid #3c302a;
+}
+.uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
+.uv-login-avatar svg#uv-login-monkey .uv-login-eye-l {
+  animation: uv-login-blink 10s 1s infinite;
+  transition: all 0.2s ease;
+}
+@keyframes uv-login-blink {
+  0%, 2%, 4%, 26%, 28%, 71%, 73%, 100% { ry: 4.5; cy: 31.7; }
+  1%, 3%, 27%, 72% { ry: 0.5; cy: 30; }
+}
+.uv-login-blind:checked ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
+.uv-login-blind:checked ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l { ry: 0.5; cy: 30; }
+.uv-login-blind:checked ~ .uv-login-avatar svg#uv-login-hands { transform: translate3d(0, 0, 0) rotateX(0deg); }
+.uv-login-avatar svg#uv-login-monkey,
+.uv-login-avatar::before,
+.uv-login-avatar svg#uv-login-monkey .uv-login-eye-nose,
+.uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
+.uv-login-avatar svg#uv-login-monkey .uv-login-eye-l { transition: all 0.2s ease; }
+.uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey,
+.uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar::before,
+.uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-nose,
+.uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
+.uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l { animation: none; }
+.uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey {
+  animation: uv-login-slick 3s ease infinite 1s;
+  --uv-center: rotateY(0deg);
+  --uv-left: rotateY(-4deg);
+  --uv-right: rotateY(4deg);
+}
+.uv-login-form:focus-within ~ .uv-login-avatar::before,
+.uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-nose,
+.uv-login-blind:not(:checked) ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
+.uv-login-blind:not(:checked) ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l {
+  ry: 3;
+  cy: 35;
+  animation: uv-login-slick 3s ease infinite 1s;
+  --uv-center: translateX(0);
+  --uv-left: translateX(-0.5px);
+  --uv-right: translateX(0.5px);
+}
+@keyframes uv-login-slick {
+  0%, 100% { transform: var(--uv-center); }
+  25% { transform: var(--uv-left); }
+  75% { transform: var(--uv-right); }
+}
+.uv-login-blind {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.uv-login-card label.uv-login-toggle {
+  user-select: none;
+  cursor: pointer;
+  z-index: 4;
+  position: absolute;
+  border: none;
+  right: calc(var(--uv-p) + (var(--uv-input-px) / 2));
+  bottom: calc(var(--uv-p) + var(--uv-submit-h) + var(--uv-space-y) + var(--uv-input-py) + 3px);
+  padding: 4px 0;
+  width: var(--uv-blind-w);
+  border-radius: 4px;
+  background-color: #fff;
+  color: #4d4d4d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.uv-login-card label.uv-login-toggle::before {
+  content: "";
+  position: absolute;
+  left: calc((var(--uv-input-px) / 2) * -1);
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background: #8f8f8f;
+}
+.uv-login-card label.uv-login-toggle:hover { color: #262626; background-color: #f2f2f2; }
+.uv-login-blind:checked ~ .uv-login-toggle .uv-login-hide,
+.uv-login-blind:not(:checked) ~ .uv-login-toggle .uv-login-show { display: none; }
+.uv-login-blind:checked ~ .uv-login-toggle .uv-login-show,
+.uv-login-blind:not(:checked) ~ .uv-login-toggle .uv-login-hide { display: block; }
+.uv-login-form {
+  order: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+  width: 100%;
+  color: #0f172a;
+}
+.uv-login-form .uv-login-title {
+  width: 100%;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  padding: 0 0 0.8rem;
+  color: rgba(0, 0, 0, 0.76);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.16);
+}
+.uv-login-form .uv-login-label {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  margin-top: calc(var(--uv-space-y) / 2);
+  color: rgba(0, 0, 0, 0.86);
+  font-weight: 600;
+  display: inline;
+  text-align: left;
+  margin-right: auto;
+  position: relative;
+  z-index: 1;
+  user-select: none;
+}
+.uv-login-form .uv-login-input {
+  resize: vertical;
+  background: white;
+  border: 1px solid #8f8f8f;
+  border-radius: 6px;
+  outline: none;
+  padding: var(--uv-input-py) var(--uv-input-px);
+  font-size: 16px;
+  width: 100%;
+  color: #111827;
+  margin: var(--uv-space-y) 0;
+  transition: all 0.25s ease;
+}
+.uv-login-form .uv-login-input#uv-login-password { padding-right: calc(var(--uv-blind-w) + var(--uv-input-px) + 4px); }
+.uv-login-form .uv-login-input:focus { border: 1px solid #0969da; outline: 0; box-shadow: 0 0 0 2px #0969da; }
+.uv-login-form .uv-login-password-row { width: 100%; display: inline-flex; align-items: center; }
+.uv-login-form .uv-login-submit {
+  height: var(--uv-submit-h);
+  width: 100%;
+  outline: none;
+  cursor: pointer;
+  background-color: #fff;
+  background-image: linear-gradient(-180deg, rgba(255, 255, 255, 0.09) 0%, rgba(17, 17, 17, 0.04) 100%);
+  border: 1px solid rgba(22, 22, 22, 0.2);
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  color: #111827;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  margin: var(--uv-space-y) 0 0;
+  transition: all 0.2s ease;
+}
+.uv-login-form .uv-login-submit:hover { background-color: #f1f7ff; border-color: #0969da; color: #0754a5; }
+.uv-login-form .uv-login-submit:disabled { cursor: wait; opacity: 0.65; }
+.uv-login-notice { width: 100%; display: flex; gap: 8px; align-items: flex-start; border-radius: 8px; padding: 9px; color: #475569; background: #f1f6fc; font: 11px/1.45 system-ui, sans-serif; }
+.uv-login-error { width: 100%; display: flex; gap: 7px; align-items: flex-start; border-radius: 8px; padding: 9px; color: #b42318; background: #fff1f0; font: 12px/1.4 system-ui, sans-serif; }
+.uv-login-feedback { display: flex; align-items: center; justify-content: center; gap: 7px; }
+@media (max-width: 420px) {
+  .uv-login-card { --uv-p: 24px; min-height: 540px; padding: var(--uv-p); }
+  .uv-login-card .uv-login-avatar { --uv-avatar: 136px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
+  .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l { animation-duration: 0.01ms; animation-iteration-count: 1; }
+}

@@ -1,0 +1,19 @@
+/* Scoped wallet animation. */
+.money-loader { position: relative; width: 8rem; height: 7.5rem; display: grid; place-items: center; }
+.money-loader__wallet { position: absolute; left: 50%; top: 48%; width: 5.25rem; height: 3.35rem; transform: translate(-50%,-50%); border-radius: .65rem; background: linear-gradient(145deg,#10b981,#059669); box-shadow: 0 .45rem 0 #047857,0 .8rem 1.1rem #065f4633; animation: wallet-bounce 1.15s ease-in-out infinite; }
+.money-loader__wallet::before { content:""; position:absolute; left:.35rem; right:.35rem; top:-.55rem; height:1rem; border:.22rem solid #047857; border-bottom:0; border-radius:.7rem .7rem 0 0; }
+.money-loader__wallet::after { content:""; position:absolute; right:-.22rem; top:1.05rem; width:2rem; height:1.05rem; border-radius:.45rem; background:#34d399; border:.16rem solid #047857; }
+.money-loader__wallet-mark { position:absolute; z-index:1; left:.65rem; top:.5rem; color:#ecfdf5; font:bold 1.7rem/1 system-ui,sans-serif; }
+.money-loader__wallet-button { position:absolute; z-index:2; right:.3rem; top:1.43rem; width:.33rem; height:.33rem; border-radius:50%; background:#047857; }
+.money-loader__notes { position:absolute; inset:0; }
+.money-loader__notes span { position:absolute; bottom:3.7rem; left:3.25rem; color:#059669; font:bold 1.3rem/1 system-ui,sans-serif; animation: money-note 1.4s ease-in-out infinite; }
+.money-loader__notes span:nth-child(2) { animation-delay:.23s; left:2.3rem; }
+.money-loader__notes span:nth-child(3) { animation-delay:.46s; left:4.15rem; }
+.money-loader__dots { position:absolute; bottom:.15rem; display:flex; gap:.35rem; }
+.money-loader__dots i { width:.38rem; height:.38rem; border-radius:50%; background:#059669; animation: money-dot .8s ease-in-out infinite; }
+.money-loader__dots i:nth-child(2) { animation-delay:.15s; }
+.money-loader__dots i:nth-child(3) { animation-delay:.3s; }
+@keyframes wallet-bounce { 0%,100% { margin-top:0; transform:translate(-50%,-50%) rotate(0); } 50% { margin-top:-.35rem; transform:translate(-50%,-50%) rotate(-3deg); } }
+@keyframes money-note { 0% { opacity:0; transform:translateY(.8rem) rotate(-20deg) scale(.7); } 35% { opacity:1; } 100% { opacity:0; transform:translateY(-1.1rem) rotate(15deg) scale(1.05); } }
+@keyframes money-dot { 0%,60%,100% { opacity:.35; transform:translateY(0); } 30% { opacity:1; transform:translateY(-.25rem); } }
+@media (prefers-reduced-motion: reduce) { .money-loader *, .money-loader *::before, .money-loader *::after { animation-duration:2.4s !important; } }
