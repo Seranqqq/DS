@@ -1,31 +1,31 @@
-/* From Uiverse.io by ilkhoeri - https://uiverse.io/ilkhoeri/rare-treefrog-60
-   MIT License, Copyright (c) ilkhoeri (ilkhoeri) */
+/* Login Card and Monkey Animation Styles */
 .uv-login-card {
-  --uv-p: 32px;
-  --uv-input-px: 0.75rem;
+  --uv-p: 30px;
+  --uv-input-px: 0.85rem;
   --uv-input-py: 0.65rem;
   --uv-submit-h: 44px;
   --uv-blind-w: 64px;
   --uv-space-y: 0.5rem;
   width: 380px;
   max-width: 100%;
-  min-height: 560px;
-  border-radius: 20px;
-  background: white;
+  min-height: 470px;
+  border-radius: 24px;
+  background: #ffffff;
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: flex-start;
   flex-direction: column;
   overflow: hidden;
   padding: var(--uv-p);
-  box-shadow: 0 28px 90px rgb(5 20 48 / 32%);
+  box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
   -webkit-font-smoothing: antialiased;
   user-select: none;
-  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+  font-family: var(--font-inter, 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
 }
+
 .uv-login-card .uv-login-avatar {
-  --uv-avatar: 154px;
+  --uv-avatar: 140px;
   order: 0;
   width: var(--uv-avatar);
   min-width: var(--uv-avatar);
@@ -33,20 +33,21 @@
   height: var(--uv-avatar);
   min-height: var(--uv-avatar);
   max-height: var(--uv-avatar);
-  border: 1px solid #d7e2ef;
+  border: 1px solid #e2e8f0;
   border-radius: 9999px;
   overflow: hidden;
   cursor: pointer;
   z-index: 2;
   perspective: 80px;
   position: relative;
-  margin: 0 auto 8px;
+  margin: 0 auto 10px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f3f8ff;
+  background: #f8fafc;
   --uv-svg: calc(var(--uv-avatar) - 10px);
 }
+
 .uv-login-card .uv-login-avatar svg {
   position: absolute;
   transition: transform 0.2s ease-in, opacity 0.1s;
@@ -55,12 +56,17 @@
   width: var(--uv-svg);
   pointer-events: none;
 }
-.uv-login-card .uv-login-avatar svg#uv-login-monkey { z-index: 1; }
+
+.uv-login-card .uv-login-avatar svg#uv-login-monkey {
+  z-index: 1;
+}
+
 .uv-login-card .uv-login-avatar svg#uv-login-hands {
   z-index: 2;
   transform-style: preserve-3d;
   transform: translateY(calc(var(--uv-avatar) / 1.25)) rotateX(-21deg);
 }
+
 .uv-login-avatar::before {
   content: "";
   border-radius: 45%;
@@ -73,40 +79,58 @@
   transition: all 0.2s ease;
   z-index: 3;
 }
+
 .uv-login-blind:checked ~ .uv-login-avatar::before {
   width: calc(var(--uv-svg) * (9 / 100));
   height: 0;
   border-radius: 50%;
   border-bottom: calc(var(--uv-svg) * (10 / 100)) solid #3c302a;
 }
+
 .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
 .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l {
   animation: uv-login-blink 10s 1s infinite;
   transition: all 0.2s ease;
 }
+
 @keyframes uv-login-blink {
   0%, 2%, 4%, 26%, 28%, 71%, 73%, 100% { ry: 4.5; cy: 31.7; }
   1%, 3%, 27%, 72% { ry: 0.5; cy: 30; }
 }
+
 .uv-login-blind:checked ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
-.uv-login-blind:checked ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l { ry: 0.5; cy: 30; }
-.uv-login-blind:checked ~ .uv-login-avatar svg#uv-login-hands { transform: translate3d(0, 0, 0) rotateX(0deg); }
+.uv-login-blind:checked ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l {
+  ry: 0.5;
+  cy: 30;
+}
+
+.uv-login-blind:checked ~ .uv-login-avatar svg#uv-login-hands {
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+}
+
 .uv-login-avatar svg#uv-login-monkey,
 .uv-login-avatar::before,
 .uv-login-avatar svg#uv-login-monkey .uv-login-eye-nose,
 .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
-.uv-login-avatar svg#uv-login-monkey .uv-login-eye-l { transition: all 0.2s ease; }
+.uv-login-avatar svg#uv-login-monkey .uv-login-eye-l {
+  transition: all 0.2s ease;
+}
+
 .uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey,
 .uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar::before,
 .uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-nose,
 .uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
-.uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l { animation: none; }
+.uv-login-blind:checked ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l {
+  animation: none;
+}
+
 .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey {
   animation: uv-login-slick 3s ease infinite 1s;
   --uv-center: rotateY(0deg);
   --uv-left: rotateY(-4deg);
   --uv-right: rotateY(4deg);
 }
+
 .uv-login-form:focus-within ~ .uv-login-avatar::before,
 .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-nose,
 .uv-login-blind:not(:checked) ~ .uv-login-form:focus-within ~ .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
@@ -118,16 +142,19 @@
   --uv-left: translateX(-0.5px);
   --uv-right: translateX(0.5px);
 }
+
 @keyframes uv-login-slick {
   0%, 100% { transform: var(--uv-center); }
   25% { transform: var(--uv-left); }
   75% { transform: var(--uv-right); }
 }
+
 .uv-login-blind {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
+
 .uv-login-card label.uv-login-toggle {
   user-select: none;
   cursor: pointer;
@@ -135,55 +162,72 @@
   position: absolute;
   border: none;
   right: calc(var(--uv-p) + (var(--uv-input-px) / 2));
-  bottom: calc(var(--uv-p) + var(--uv-submit-h) + var(--uv-space-y) + var(--uv-input-py) + 3px);
+  bottom: calc(var(--uv-p) + var(--uv-submit-h) + var(--uv-space-y) + var(--uv-input-py) + 1px);
   padding: 4px 0;
   width: var(--uv-blind-w);
-  border-radius: 4px;
-  background-color: #fff;
-  color: #4d4d4d;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #64748b;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
 }
+
 .uv-login-card label.uv-login-toggle::before {
   content: "";
   position: absolute;
   left: calc((var(--uv-input-px) / 2) * -1);
-  top: 0;
-  height: 100%;
+  top: 15%;
+  height: 70%;
   width: 1px;
-  background: #8f8f8f;
+  background: #cbd5e1;
 }
-.uv-login-card label.uv-login-toggle:hover { color: #262626; background-color: #f2f2f2; }
+
+.uv-login-card label.uv-login-toggle:hover {
+  color: #0284c7;
+}
+
 .uv-login-blind:checked ~ .uv-login-toggle .uv-login-hide,
-.uv-login-blind:not(:checked) ~ .uv-login-toggle .uv-login-show { display: none; }
+.uv-login-blind:not(:checked) ~ .uv-login-toggle .uv-login-show {
+  display: none;
+}
+
 .uv-login-blind:checked ~ .uv-login-toggle .uv-login-show,
-.uv-login-blind:not(:checked) ~ .uv-login-toggle .uv-login-hide { display: block; }
+.uv-login-blind:not(:checked) ~ .uv-login-toggle .uv-login-hide {
+  display: block;
+}
+
 .uv-login-form {
   order: 1;
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
   flex-direction: column;
   width: 100%;
   color: #0f172a;
+  font-family: inherit;
 }
+
 .uv-login-form .uv-login-title {
   width: 100%;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  margin: 0 0 1rem;
-  padding: 0 0 0.8rem;
-  color: rgba(0, 0, 0, 0.76);
-  border-bottom: 2px solid rgba(0, 0, 0, 0.16);
+  margin: 0 0 0.85rem;
+  padding: 0 0 0.65rem;
+  color: #0f172a;
+  border-bottom: 1.5px solid #e2e8f0;
+  letter-spacing: -0.015em;
+  text-align: left;
 }
+
 .uv-login-form .uv-login-label {
   white-space: nowrap;
-  font-size: 0.9rem;
+  font-size: 0.825rem;
   margin-top: calc(var(--uv-space-y) / 2);
-  color: rgba(0, 0, 0, 0.86);
+  color: #334155;
   font-weight: 600;
   display: inline;
   text-align: left;
@@ -192,50 +236,224 @@
   z-index: 1;
   user-select: none;
 }
+
 .uv-login-form .uv-login-input {
-  resize: vertical;
-  background: white;
-  border: 1px solid #8f8f8f;
-  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
   outline: none;
   padding: var(--uv-input-py) var(--uv-input-px);
-  font-size: 16px;
+  font-size: 14px;
   width: 100%;
-  color: #111827;
+  color: #0f172a;
   margin: var(--uv-space-y) 0;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
+  font-family: inherit;
 }
-.uv-login-form .uv-login-input#uv-login-password { padding-right: calc(var(--uv-blind-w) + var(--uv-input-px) + 4px); }
-.uv-login-form .uv-login-input:focus { border: 1px solid #0969da; outline: 0; box-shadow: 0 0 0 2px #0969da; }
-.uv-login-form .uv-login-password-row { width: 100%; display: inline-flex; align-items: center; }
+
+.uv-login-form .uv-login-input#uv-login-password {
+  padding-right: calc(var(--uv-blind-w) + var(--uv-input-px) + 4px);
+}
+
+.uv-login-form .uv-login-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.uv-login-form .uv-login-password-row {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+}
+
 .uv-login-form .uv-login-submit {
   height: var(--uv-submit-h);
   width: 100%;
   outline: none;
   cursor: pointer;
-  background-color: #fff;
-  background-image: linear-gradient(-180deg, rgba(255, 255, 255, 0.09) 0%, rgba(17, 17, 17, 0.04) 100%);
-  border: 1px solid rgba(22, 22, 22, 0.2);
-  font-weight: 700;
-  letter-spacing: 0.25px;
-  color: #111827;
-  font-size: 0.95rem;
+  background: #2563eb;
+  border: 1px solid #1d4ed8;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  font-size: 0.925rem;
   text-align: center;
   padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  margin: var(--uv-space-y) 0 0;
+  border-radius: 12px;
+  margin: 1rem 0 0;
   transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  font-family: inherit;
 }
-.uv-login-form .uv-login-submit:hover { background-color: #f1f7ff; border-color: #0969da; color: #0754a5; }
-.uv-login-form .uv-login-submit:disabled { cursor: wait; opacity: 0.65; }
-.uv-login-notice { width: 100%; display: flex; gap: 8px; align-items: flex-start; border-radius: 8px; padding: 9px; color: #475569; background: #f1f6fc; font: 11px/1.45 system-ui, sans-serif; }
-.uv-login-error { width: 100%; display: flex; gap: 7px; align-items: flex-start; border-radius: 8px; padding: 9px; color: #b42318; background: #fff1f0; font: 12px/1.4 system-ui, sans-serif; }
-.uv-login-feedback { display: flex; align-items: center; justify-content: center; gap: 7px; }
+
+.uv-login-form .uv-login-submit:hover {
+  background: #1d4ed8;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.uv-login-form .uv-login-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.uv-login-error {
+  width: 100%;
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.uv-login-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* ==========================================================================
+   Smooth Animated Background Effects for Login Page
+   ========================================================================== */
+
+.login-bg-wrapper {
+  background: radial-gradient(circle at 50% 20%, #0f172a 0%, #020617 80%, #000000 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Modern Subtle Dot Grid Overlay */
+.login-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1.2px, transparent 1.2px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, #000000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Elegant Moving Gradient Luminous Orbs */
+.login-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.65;
+  will-change: transform;
+}
+
+.login-orb-1 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.45) 0%, rgba(30, 58, 138, 0.1) 70%, transparent 100%);
+  top: -10%;
+  left: -10%;
+  animation: loginFloat1 24s ease-in-out infinite alternate;
+}
+
+.login-orb-2 {
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.35) 0%, rgba(14, 165, 233, 0.08) 70%, transparent 100%);
+  bottom: -15%;
+  right: -10%;
+  animation: loginFloat2 28s ease-in-out infinite alternate;
+}
+
+.login-orb-3 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(67, 56, 202, 0.05) 70%, transparent 100%);
+  bottom: 25%;
+  left: 20%;
+  animation: loginFloat3 20s ease-in-out infinite alternate;
+}
+
+.login-orb-4 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+  top: 20%;
+  right: 15%;
+  animation: loginFloat4 22s ease-in-out infinite alternate;
+}
+
+@keyframes loginFloat1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(60px, 50px, 0) scale(1.1); }
+  100% { transform: translate3d(-30px, 80px, 0) scale(0.95); }
+}
+
+@keyframes loginFloat2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-70px, -60px, 0) scale(1.15); }
+  100% { transform: translate3d(40px, -90px, 0) scale(0.9); }
+}
+
+@keyframes loginFloat3 {
+  0% { transform: translate3d(0, 0, 0) scale(0.9); }
+  50% { transform: translate3d(50px, -40px, 0) scale(1.12); }
+  100% { transform: translate3d(-40px, 30px, 0) scale(1); }
+}
+
+@keyframes loginFloat4 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-50px, 40px, 0) scale(1.08); }
+  100% { transform: translate3d(30px, -30px, 0) scale(0.92); }
+}
+
+/* Soft Floating Particle Elements */
+.login-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(147, 197, 253, 0.45);
+  box-shadow: 0 0 10px rgba(147, 197, 253, 0.6);
+  pointer-events: none;
+  animation: particleDrift 14s linear infinite;
+  will-change: transform, opacity;
+}
+
+.particle-1 { width: 3px; height: 3px; left: 15%; top: 75%; animation-duration: 16s; animation-delay: 0s; }
+.particle-2 { width: 4px; height: 4px; left: 35%; top: 85%; animation-duration: 20s; animation-delay: 3s; }
+.particle-3 { width: 2.5px; height: 2.5px; left: 65%; top: 80%; animation-duration: 18s; animation-delay: 1.5s; }
+.particle-4 { width: 3.5px; height: 3.5px; left: 85%; top: 90%; animation-duration: 22s; animation-delay: 4.5s; }
+.particle-5 { width: 3px; height: 3px; left: 48%; top: 92%; animation-duration: 19s; animation-delay: 2s; }
+
+@keyframes particleDrift {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(-70vh); opacity: 0; }
+}
+
 @media (max-width: 420px) {
-  .uv-login-card { --uv-p: 24px; min-height: 540px; padding: var(--uv-p); }
-  .uv-login-card .uv-login-avatar { --uv-avatar: 136px; }
+  .uv-login-card {
+    --uv-p: 22px;
+    min-height: 450px;
+    padding: var(--uv-p);
+  }
+  .uv-login-card .uv-login-avatar {
+    --uv-avatar: 125px;
+  }
+  .login-orb {
+    filter: blur(60px);
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
+  .login-orb, .login-particle {
+    animation: none !important;
+  }
   .uv-login-avatar svg#uv-login-monkey .uv-login-eye-r,
-  .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l { animation-duration: 0.01ms; animation-iteration-count: 1; }
+  .uv-login-avatar svg#uv-login-monkey .uv-login-eye-l {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
 }

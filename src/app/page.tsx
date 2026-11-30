@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 import Layout from "../components/Layout";
 import Header from "../components/Header";
 import { 
@@ -28,27 +27,12 @@ import {
   getCustomers, 
   getInvoices 
 } from "../lib/db";
-import { Purchase, Sale, Customer, Invoice, StockSummary } from "../lib/types";
+import { Purchase, Sale, Invoice, StockSummary } from "../lib/types";
 import { describeFirebaseError } from "../lib/errors";
 import { useLoading } from "../context/LoadingProvider";
 
 export default function DashboardPage() {
-  const { runWithLoader } = useLoading();
-  const router = useRouter();
-  const pathname = usePathname();
-  const pendingNavigation = useRef<{ href: string; resolve: () => void } | null>(null);
-  useEffect(() => {
-    if (pendingNavigation.current?.href === pathname) {
-      pendingNavigation.current.resolve();
-      pendingNavigation.current = null;
-    }
-  }, [pathname]);
-  const navigateTo = (href: string, label: string) => {
-    pendingNavigation.current?.resolve();
-    const ready = new Promise<void>((resolve) => { pendingNavigation.current = { href, resolve }; });
-    void runWithLoader("hamster", label, () => ready);
-    router.push(href);
-  };
+  const { navigate, setPageReady } = useLoading();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState("");
   const [stats, setStats] = useState<StockSummary>({
@@ -71,7 +55,6 @@ export default function DashboardPage() {
     setLoading(true);
     setError("");
     try {
-      await runWithLoader("hamster", "Loading dashboard data…", async () => {
       const [stockData, purchases, sales, customers, invoices] = await Promise.all([
         calculateStock(),
         getPurchases(),
@@ -95,11 +78,11 @@ export default function DashboardPage() {
       setRecentPurchases(purchases.slice(0, 5));
       setRecentSales(sales.slice(0, 5));
       setRecentInvoices(invoices.slice(0, 5));
-      });
     } catch (err) {
       setError(describeFirebaseError(err, "Dashboard data could not be loaded."));
     } finally {
       setLoading(false);
+      setPageReady("/");
     }
   };
 
@@ -128,25 +111,25 @@ export default function DashboardPage() {
           </button>
         }
       />
-      {error && <div role="alert" className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{error}</div>}
+      {error && <div role="alert" className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 font-medium">{error}</div>}
 
       {/* 8 Required Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {/* 1. Total Purchased Logs */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Purchased Quantity
             </span>
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
               <Package className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-3 text-2xl font-black text-slate-900">
+          <p className="mt-3 text-2xl font-bold text-slate-900">
             {stats.totalPurchasedLogs.toLocaleString()}{" "}
-            <span className="text-sm font-semibold text-slate-500">Logs</span>
+            <span className="text-sm font-medium text-slate-500">Logs</span>
           </p>
-          <div className="mt-2 text-xs text-slate-500 flex items-center gap-1 font-medium">
+          <div className="mt-2 text-xs text-slate-500 flex items-center gap-1 font-normal">
             <span>Logs purchased from landowners</span>
           </div>
         </div>
@@ -154,18 +137,18 @@ export default function DashboardPage() {
         {/* 2. Total Sold Logs */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Sold Quantity
             </span>
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-3 text-2xl font-black text-slate-900">
+          <p className="mt-3 text-2xl font-bold text-slate-900">
             {stats.totalSoldLogs.toLocaleString()}{" "}
-            <span className="text-sm font-semibold text-slate-500">Logs</span>
+            <span className="text-sm font-medium text-slate-500">Logs</span>
           </p>
-          <div className="mt-2 text-xs text-slate-500 flex items-center gap-1 font-medium">
+          <div className="mt-2 text-xs text-slate-500 flex items-center gap-1 font-normal">
             <span>Logs sold to customers</span>
           </div>
         </div>
@@ -173,18 +156,18 @@ export default function DashboardPage() {
         {/* 3. Available Stock Balance */}
         <div className="bg-gradient-to-br from-blue-600 to-blue-700 text-white p-5 rounded-2xl shadow-md shadow-blue-500/20 hover:shadow-lg transition-shadow">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-blue-100 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-blue-100 uppercase tracking-wider">
               Available Stock
             </span>
             <div className="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center">
               <PackageCheck className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-3 text-2xl font-black text-white">
+          <p className="mt-3 text-2xl font-bold text-white">
             {stats.availableStock.toLocaleString()}{" "}
-            <span className="text-sm font-semibold text-blue-200">Logs Left</span>
+            <span className="text-sm font-medium text-blue-200">Logs Left</span>
           </p>
-          <div className="mt-2 text-xs text-blue-100 flex items-center gap-1 font-medium">
+          <div className="mt-2 text-xs text-blue-100 flex items-center gap-1 font-normal">
             <span>Current log inventory</span>
           </div>
         </div>
@@ -192,14 +175,14 @@ export default function DashboardPage() {
         {/* 4. Total Revenue */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Total Revenue
             </span>
             <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
               <IndianRupee className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-3 text-2xl font-black text-slate-900">
+          <p className="mt-3 text-2xl font-bold text-slate-900">
             ₹{stats.totalRevenue.toLocaleString()}
           </p>
           <div className="mt-2 text-xs text-emerald-600 flex items-center gap-1 font-semibold">
@@ -211,14 +194,14 @@ export default function DashboardPage() {
         {/* 5. Total Purchase Expenses */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Total Expenses
             </span>
             <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
               <TrendingDown className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-3 text-2xl font-black text-slate-900">
+          <p className="mt-3 text-2xl font-bold text-slate-900">
             ₹{stats.totalPurchaseExpenses.toLocaleString()}
           </p>
           <div className="mt-2 text-xs text-rose-600 flex items-center gap-1 font-semibold">
@@ -230,17 +213,17 @@ export default function DashboardPage() {
         {/* 6. Total Customers */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Total Customers
             </span>
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-3 text-2xl font-black text-slate-900">
+          <p className="mt-3 text-2xl font-bold text-slate-900">
             {customerStats.totalCustomers.toLocaleString()}
           </p>
-          <div className="mt-2 text-xs text-slate-500 flex items-center gap-1 font-medium">
+          <div className="mt-2 text-xs text-slate-500 flex items-center gap-1 font-normal">
             <span>Unified records (Buyers & Sellers)</span>
           </div>
         </div>
@@ -248,14 +231,14 @@ export default function DashboardPage() {
         {/* 7. Total Purchase Customers */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Purchase Customers
             </span>
             <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
               <UserCheck className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-3 text-2xl font-black text-slate-900">
+          <p className="mt-3 text-2xl font-bold text-slate-900">
             {customerStats.purchaseCustomers.toLocaleString()}
           </p>
           <div className="mt-2 text-xs text-sky-600 flex items-center gap-1 font-semibold">
@@ -266,14 +249,14 @@ export default function DashboardPage() {
         {/* 8. Total Sales Customers */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Sales Customers
             </span>
             <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
               <UserPlus className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-3 text-2xl font-black text-slate-900">
+          <p className="mt-3 text-2xl font-bold text-slate-900">
             {customerStats.salesCustomers.toLocaleString()}
           </p>
           <div className="mt-2 text-xs text-purple-600 flex items-center gap-1 font-semibold">
@@ -296,10 +279,10 @@ export default function DashboardPage() {
 
           <div className="mt-6 flex items-center justify-between">
             <div>
-              <span className="text-3xl font-black text-blue-600">
+              <span className="text-3xl font-bold text-blue-600">
                 {stats.availableStock.toLocaleString()}
               </span>
-              <span className="text-xs text-slate-500 font-bold block mt-0.5">
+              <span className="text-xs text-slate-500 font-semibold block mt-0.5">
                 Logs in Yard
               </span>
             </div>
@@ -322,11 +305,11 @@ export default function DashboardPage() {
           <div className="mt-6 pt-4 border-t border-slate-100 space-y-2 text-xs">
             <div className="flex justify-between text-slate-600">
               <span>Total Purchased Logs:</span>
-              <span className="font-bold text-slate-900">{stats.totalPurchasedLogs.toLocaleString()}</span>
+              <span className="font-semibold text-slate-900">{stats.totalPurchasedLogs.toLocaleString()}</span>
             </div>
             <div className="flex justify-between text-slate-600">
               <span>Total Sold Logs:</span>
-              <span className="font-bold text-slate-900">{stats.totalSoldLogs.toLocaleString()}</span>
+              <span className="font-semibold text-slate-900">{stats.totalSoldLogs.toLocaleString()}</span>
             </div>
           </div>
         </div>
@@ -352,17 +335,17 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
               <span className="text-xs text-slate-500 font-semibold block">Sales Revenue (Inflow)</span>
-              <p className="text-xl font-extrabold text-slate-900 mt-1">₹{stats.totalRevenue.toLocaleString()}</p>
+              <p className="text-xl font-bold text-slate-900 mt-1">₹{stats.totalRevenue.toLocaleString()}</p>
               <p className="text-[11px] text-slate-500 mt-2">Generated from {recentSales.length} recorded sales transactions.</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
               <span className="text-xs text-slate-500 font-semibold block">Purchase Expenses (Outflow)</span>
-              <p className="text-xl font-extrabold text-slate-900 mt-1">₹{stats.totalPurchaseExpenses.toLocaleString()}</p>
+              <p className="text-xl font-bold text-slate-900 mt-1">₹{stats.totalPurchaseExpenses.toLocaleString()}</p>
               <p className="text-[11px] text-slate-500 mt-2">Paid for standing tree cuttings and log conversion.</p>
             </div>
           </div>
 
-          <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-normal">
             <span>Formula: Available Stock = Purchased Logs - Sold Logs</span>
             <span className="font-semibold text-blue-600">Dynamic Firestore Sync</span>
           </div>
@@ -382,7 +365,11 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/purchases"
-              onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); navigateTo("/purchases", "Loading purchase history…"); }}
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                navigate("/purchases", "Loading Purchases…");
+              }}
               className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
             >
               <span>View All</span>
@@ -391,7 +378,7 @@ export default function DashboardPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-600">
-              <thead className="bg-slate-50/70 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase">
+              <thead className="bg-slate-50/70 border-b border-slate-100 text-[11px] font-semibold text-slate-500 uppercase">
                 <tr>
                   <th className="p-3.5">Landowner</th>
                   <th className="p-3.5">Date</th>
@@ -409,14 +396,14 @@ export default function DashboardPage() {
                 ) : (
                   recentPurchases.map((p) => (
                     <tr key={p.id} className="hover:bg-slate-50/60 transition-colors">
-                      <td className="p-3.5 font-bold text-slate-900">
+                      <td className="p-3.5 font-semibold text-slate-900">
                         {p.landownerName}
                         <span className="block text-[11px] font-normal text-slate-500">
                           {p.landLocation}
                         </span>
                       </td>
                       <td className="p-3.5">{p.purchaseDate}</td>
-                      <td className="p-3.5 text-right font-bold text-slate-900">
+                      <td className="p-3.5 text-right font-semibold text-slate-900">
                         {p.quantity.toLocaleString()}
                       </td>
                       <td className="p-3.5 text-right font-bold text-blue-600">
@@ -441,7 +428,11 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/sales"
-              onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); navigateTo("/sales", "Loading sales history…"); }}
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                navigate("/sales", "Loading Sales…");
+              }}
               className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
             >
               <span>View All</span>
@@ -450,7 +441,7 @@ export default function DashboardPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-600">
-              <thead className="bg-slate-50/70 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase">
+              <thead className="bg-slate-50/70 border-b border-slate-100 text-[11px] font-semibold text-slate-500 uppercase">
                 <tr>
                   <th className="p-3.5">Customer</th>
                   <th className="p-3.5">Date</th>
@@ -468,14 +459,14 @@ export default function DashboardPage() {
                 ) : (
                   recentSales.map((s) => (
                     <tr key={s.id} className="hover:bg-slate-50/60 transition-colors">
-                      <td className="p-3.5 font-bold text-slate-900">
+                      <td className="p-3.5 font-semibold text-slate-900">
                         {s.customerName}
                         <span className="block text-[11px] font-normal text-slate-500">
                           {s.mobileNumber}
                         </span>
                       </td>
                       <td className="p-3.5">{s.saleDate}</td>
-                      <td className="p-3.5 text-right font-bold text-slate-900">
+                      <td className="p-3.5 text-right font-semibold text-slate-900">
                         {s.quantity.toLocaleString()}
                       </td>
                       <td className="p-3.5 text-right font-bold text-emerald-600">
@@ -504,7 +495,11 @@ export default function DashboardPage() {
           </div>
           <Link
             href="/invoices"
-            onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); navigateTo("/invoices", "Loading invoices…"); }}
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              navigate("/invoices", "Loading Invoices…");
+            }}
             className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
           >
             <span>Invoice Management</span>
@@ -514,7 +509,7 @@ export default function DashboardPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="bg-slate-50/70 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase">
+            <thead className="bg-slate-50/70 border-b border-slate-100 text-[11px] font-semibold text-slate-500 uppercase">
               <tr>
                 <th className="p-3.5">Invoice #</th>
                 <th className="p-3.5">Customer</th>
@@ -537,7 +532,7 @@ export default function DashboardPage() {
                     <td className="p-3.5 font-bold text-blue-600 font-mono">
                       {inv.invoiceNumber}
                     </td>
-                    <td className="p-3.5 font-bold text-slate-900">
+                    <td className="p-3.5 font-semibold text-slate-900">
                       {inv.customerName}
                     </td>
                     <td className="p-3.5">{inv.invoiceDate}</td>

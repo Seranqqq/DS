@@ -1,8 +1,7 @@
 "use client";
 
-import React, { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
-import { AlertCircle, Loader2, ShieldCheck, Trees } from "lucide-react";
+import React, { FormEvent, useEffect, useState } from "react";
+import { AlertCircle, Loader2, Trees } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useLoading } from "../../context/LoadingProvider";
 import "./login-uiverse.css";
@@ -38,14 +37,17 @@ function LoginAvatar() {
 }
 
 export default function LoginPage() {
-  const router = useRouter();
   const { login } = useAuth();
-  const { runWithLoader } = useLoading();
+  const { runWithLoader, navigate, setPageReady } = useLoading();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    setPageReady("/login");
+  }, [setPageReady]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -58,7 +60,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await runWithLoader("hamster", "Signing in…", () => login(email.trim(), password));
-      router.push("/");
+      navigate("/");
     } catch (err: any) {
       let message = "Invalid email or password. Please verify your credentials.";
       if (["auth/user-not-found", "auth/wrong-password", "auth/invalid-credential"].includes(err.code)) {
@@ -75,16 +77,34 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-4 py-8">
-      <div className="pointer-events-none absolute -left-28 top-16 h-80 w-80 rounded-full bg-blue-500/15 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-8 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl" />
+    <main className="login-bg-wrapper relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-8">
+      {/* Subtle Geometric Dot Grid Pattern */}
+      <div className="login-bg-grid" aria-hidden="true" />
+
+      {/* Smooth Luminous Ambient Orbs */}
+      <div className="login-orb login-orb-1" aria-hidden="true" />
+      <div className="login-orb login-orb-2" aria-hidden="true" />
+      <div className="login-orb login-orb-3" aria-hidden="true" />
+      <div className="login-orb login-orb-4" aria-hidden="true" />
+
+      {/* Subtle Floating Ambient Particles */}
+      <div className="login-particle particle-1" aria-hidden="true" />
+      <div className="login-particle particle-2" aria-hidden="true" />
+      <div className="login-particle particle-3" aria-hidden="true" />
+      <div className="login-particle particle-4" aria-hidden="true" />
+      <div className="login-particle particle-5" aria-hidden="true" />
+
+      {/* Clean Brand Header: Removed "Timber Trading Management" and "Authorized Admin Portal" */}
       <header className="relative z-10 mb-6 text-center">
-        <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-500/30"><Trees size={27} /></div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-white">Sawwood Trading</h1>
-        <p className="mt-1 text-sm font-medium text-blue-200">Timber Trading Management</p>
-        <p className="mt-1 text-xs text-slate-400">Authorized Admin Portal</p>
+        <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-tr from-blue-600 to-blue-500 text-white shadow-xl shadow-blue-500/30 ring-4 ring-white/10">
+          <Trees size={26} />
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight text-white">
+          Sawwood Trading
+        </h1>
       </header>
 
+      {/* Login Card */}
       <section className="uv-login-card z-10" aria-label="Sign in to Sawwood Trading">
         <input
           className="uv-login-blind"
@@ -110,6 +130,7 @@ export default function LoginPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="email"
+            placeholder="admin@sawwood.com"
             spellCheck={false}
             required
           />
@@ -124,25 +145,37 @@ export default function LoginPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             autoComplete="current-password"
+            placeholder="••••••••"
             spellCheck={false}
             required
             minLength={6}
           />
 
-          <div className="uv-login-notice">
-            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-blue-700" />
-            <span><b>Protected system.</b> Only users created in Firebase Authentication can sign in. Public registration is disabled.</span>
-          </div>
-          {error && <div className="uv-login-error" role="alert"><AlertCircle size={16} className="mt-0.5 shrink-0" /><span>{error}</span></div>}
+          {/* Note: "Protected system" text and shield icon have been completely removed as requested */}
+
+          {error && (
+            <div className="uv-login-error" role="alert">
+              <AlertCircle size={16} className="mt-0.5 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
 
           <button className="uv-login-submit" type="submit" disabled={loading}>
-            {loading ? <span className="uv-login-feedback"><Loader2 size={16} className="animate-spin" /> Signing in…</span> : "Sign In to Dashboard"}
+            {loading ? (
+              <span className="uv-login-feedback">
+                <Loader2 size={16} className="animate-spin" /> Signing in…
+              </span>
+            ) : (
+              "Sign In to Dashboard"
+            )}
           </button>
         </form>
         <LoginAvatar />
       </section>
 
-      <p className="relative z-10 mt-5 text-center text-xs text-slate-400">&copy; {new Date().getFullYear()} Sawwood Trading. All rights reserved.</p>
+      <p className="relative z-10 mt-6 text-center text-xs text-slate-400">
+        &copy; {new Date().getFullYear()} Sawwood Trading. All rights reserved.
+      </p>
     </main>
   );
 }
