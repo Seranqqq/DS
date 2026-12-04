@@ -47,7 +47,6 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useLoading } from "../../context/LoadingProvider";
-import { downloadCompanyPPT } from "../../lib/pptGenerator";
 import {
   CasuarinaForestIllustration,
   TreeInspectionIllustration,
@@ -125,7 +124,17 @@ export default function AboutPage() {
     setDownloading(true);
     setDownloadMessage("");
     try {
-      await downloadCompanyPPT();
+      const response = await fetch("/api/ppt");
+      if (!response.ok) throw new Error("Download failed");
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Madhavan-and-Co-Presentation.pptx";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
       setDownloadMessage("Presentation downloaded: Madhavan-and-Co-Presentation.pptx");
       setTimeout(() => setDownloadMessage(""), 5000);
     } catch (err) {
