@@ -4,28 +4,28 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Layout from "../components/Layout";
 import Header from "../components/Header";
-import { 
-  Package, 
-  TrendingUp, 
-  PackageCheck, 
-  IndianRupee, 
-  TrendingDown, 
-  Users, 
-  UserCheck, 
+import {
+  Package,
+  TrendingUp,
+  PackageCheck,
+  IndianRupee,
+  TrendingDown,
+  Users,
+  UserCheck,
   UserPlus,
   ArrowUpRight,
   ArrowDownRight,
-  FileText, 
-  ChevronRight, 
-  RefreshCw, 
-  Trees 
+  FileText,
+  ChevronRight,
+  RefreshCw,
+  Trees
 } from "lucide-react";
-import { 
-  calculateStock, 
-  getPurchases, 
-  getSales, 
-  getCustomers, 
-  getInvoices 
+import {
+  calculateStock,
+  getPurchases,
+  getSales,
+  getCustomers,
+  getInvoices
 } from "../lib/db";
 import { Purchase, Sale, Invoice, StockSummary } from "../lib/types";
 import { describeFirebaseError } from "../lib/errors";
@@ -91,7 +91,7 @@ export default function DashboardPage() {
   }, []);
 
   const grossProfit = stats.totalRevenue - stats.totalPurchaseExpenses;
-  const stockUtilization = stats.totalPurchasedLogs > 0 
+  const stockUtilization = stats.totalPurchasedLogs > 0
     ? Math.min(100, Math.round((stats.totalSoldLogs / stats.totalPurchasedLogs) * 100))
     : 0;
 
@@ -325,9 +325,8 @@ export default function DashboardPage() {
                 Cashflow balance from actual purchase costs and sales proceeds
               </p>
             </div>
-            <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-              grossProfit >= 0 ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-rose-50 text-rose-700 border border-rose-200"
-            }`}>
+            <span className={`px-3 py-1 rounded-full text-xs font-bold ${grossProfit >= 0 ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-rose-50 text-rose-700 border border-rose-200"
+              }`}>
               {grossProfit >= 0 ? `Net Profit: +₹${grossProfit.toLocaleString()}` : `Net Profit: -₹${Math.abs(grossProfit).toLocaleString()}`}
             </span>
           </div>
@@ -543,13 +542,12 @@ export default function DashboardPage() {
                       ₹{Number(inv.grandTotal).toLocaleString()}
                     </td>
                     <td className="p-3.5 text-center">
-                      <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                        inv.paymentStatus === "Paid"
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : inv.paymentStatus === "Partial"
+                      <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${inv.paymentStatus === "Paid"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : inv.paymentStatus === "Partial"
                           ? "bg-amber-50 text-amber-700 border border-amber-200"
                           : "bg-rose-50 text-rose-700 border border-rose-200"
-                      }`}>
+                        }`}>
                         {inv.paymentStatus || "Paid"}
                       </span>
                     </td>

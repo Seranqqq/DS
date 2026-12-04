@@ -686,6 +686,69 @@ export const createInvoice = async (data: any): Promise<Invoice> => {
   return record;
 };
 
+export const updateInvoice = async (
+  invoiceId: string,
+  data: {
+    invoiceDate: string;
+    discount: number;
+    additionalCharges: number;
+    paymentStatus: PaymentStatus;
+    productDescription?: string;
+  }
+): Promise<Invoice> => {
+  const list = getLocal<Invoice>("invoices");
+  const idx = list.findIndex((inv) => inv.id === invoiceId || inv.invoiceId === invoiceId);
+  if (idx === -1) throw new Error("Invoice not found");
+
+  const existing = list[idx];
+  const subtotal = Number(existing.subtotal || 0);
+  const discount = Number(data.discount || 0);
+  const additionalCharges = Number(data.additionalCharges || 0);
+
+  if (!data.invoiceDate) {
+    throw new Error("Invoice date is required.");
+  }
+  if (discount < 0 || additionalCharges < 0 || discount > subtotal) {
+    throw new Error("Discount and charges must be non-negative, and discount cannot exceed subtotal.");
+  }
+
+  const grandTotal = Math.max(0, subtotal - discount + additionalCharges);
+  const updatedAt = new Date().toISOString();
+
+  const updated: Invoice = {
+    ...existing,
+    invoiceDate: data.invoiceDate,
+    discount,
+    additionalCharges,
+    grandTotal,
+    paymentStatus: data.paymentStatus,
+    productDescription: data.productDescription || existing.productDescription,
+    updatedAt,
+  };
+
+  const { db, isDemoConfig } = await getFirebase();
+  if (db && !isDemoConfig) {
+    try {
+      const { doc, updateDoc } = await getFirestoreLib();
+      await updateDoc(doc(db, "invoices", invoiceId), {
+        invoiceDate: updated.invoiceDate,
+        discount: updated.discount,
+        additionalCharges: updated.additionalCharges,
+        grandTotal: updated.grandTotal,
+        paymentStatus: updated.paymentStatus,
+        productDescription: updated.productDescription,
+        updatedAt: updated.updatedAt,
+      });
+    } catch (err: any) {
+      throw err;
+    }
+  }
+
+  list[idx] = updated;
+  setLocal("invoices", list);
+  return updated;
+};
+
 export const updateInvoicePaymentStatus = async (invoiceId: string, status: PaymentStatus): Promise<Invoice> => {
   const list = getLocal<Invoice>("invoices");
   const idx = list.findIndex((inv) => inv.id === invoiceId || inv.invoiceId === invoiceId);
