@@ -171,7 +171,7 @@ export default function RecordsPage({ kind }: { kind: Kind }) {
           </button>
         }
       />
-      <div className="mb-5 grid gap-3 sm:grid-cols-3">
+      <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             {purchase ? "Purchase records" : "Sales records"}
@@ -195,8 +195,8 @@ export default function RecordsPage({ kind }: { kind: Kind }) {
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 md:flex-row">
-          <div className="relative flex-1">
+        <div className="grid grid-cols-1 gap-3 border-b border-slate-100 p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))_auto]">
+          <div className="relative min-w-0 sm:col-span-2 xl:col-span-1">
             <Search className="absolute left-3 top-3 text-slate-400" size={17} />
             <input
               value={query}
@@ -215,7 +215,7 @@ export default function RecordsPage({ kind }: { kind: Kind }) {
           <input aria-label="To date" type="date" value={to} onChange={e => setTo(e.target.value)} className={field} />
           <button
             onClick={() => { setQuery(""); setCustomerFilter(""); setFrom(""); setTo(""); }}
-            className="rounded-xl border border-slate-200 px-4 text-sm font-medium text-slate-600 hover:bg-slate-50"
+            className="min-h-11 rounded-xl border border-slate-200 px-4 text-sm font-medium text-slate-600 hover:bg-slate-50"
           >
             Reset
           </button>
@@ -263,7 +263,7 @@ export default function RecordsPage({ kind }: { kind: Kind }) {
 
       {modal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4">
-          <form onSubmit={submit} className="my-auto w-full max-w-2xl rounded-2xl bg-white shadow-2xl">
+          <form onSubmit={submit} className="my-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
             <div className="flex items-start justify-between border-b p-5">
               <div>
                 <h2 className="text-lg font-bold">{editing ? "Edit" : "New"} {purchase ? "Purchase" : "Sale"}</h2>
@@ -271,7 +271,8 @@ export default function RecordsPage({ kind }: { kind: Kind }) {
               </div>
               <button type="button" onClick={() => setModal(false)}><X className="text-slate-400 hover:text-slate-600" /></button>
             </div>
-            <div className="grid gap-4 p-5 sm:grid-cols-2">
+            <div className="min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5">
+              <div className="grid gap-4 sm:grid-cols-2">
               <label>
                 <span className={label}>{purchase ? "Landowner Name" : "Customer Name"} *</span>
                 <input required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className={field} />
@@ -311,8 +312,9 @@ export default function RecordsPage({ kind }: { kind: Kind }) {
                 <textarea rows={2} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} className={field} />
               </label>
               {error && <p className="sm:col-span-2 rounded-lg bg-rose-50 p-3 text-sm text-rose-700 font-medium">{error}</p>}
+              </div>
             </div>
-            <div className="flex justify-end gap-2 border-t bg-slate-50 p-4">
+            <div className="flex shrink-0 justify-end gap-2 border-t bg-slate-50 p-3 sm:p-4">
               <button type="button" onClick={() => setModal(false)} className="rounded-xl border bg-white px-4 py-2 text-sm font-medium">Cancel</button>
               <button disabled={saving} className="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50 transition-colors">
                 {saving ? "Saving…" : "Save record"}
@@ -324,12 +326,12 @@ export default function RecordsPage({ kind }: { kind: Kind }) {
 
       {detail && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6">
             <div className="flex justify-between">
               <h2 className="text-lg font-bold">Record details</h2>
               <button onClick={() => setDetail(null)}><X className="text-slate-400 hover:text-slate-600" /></button>
             </div>
-            <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
+            <dl className="mt-5 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
               {Object.entries(detail).filter(([k]) => !['id', 'createdAt', 'updatedAt'].includes(k)).map(([k, v]) => (
                 <div key={k}>
                   <dt className="text-xs capitalize text-slate-500 font-medium">{k.replace(/([A-Z])/g, ' $1')}</dt>

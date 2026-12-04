@@ -114,7 +114,7 @@ export default function DashboardPage() {
       {error && <div role="alert" className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 font-medium">{error}</div>}
 
       {/* 8 Required Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {/* 1. Total Purchased Logs */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
@@ -266,9 +266,9 @@ export default function DashboardPage() {
       </div>
 
       {/* Stock Availability & Financial Overview Banner */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 xl:grid-cols-3 xl:gap-6">
         {/* Stock Utilization Card */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs lg:col-span-1">
+        <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6 xl:col-span-1">
           <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <Trees className="w-5 h-5 text-blue-600" />
             <span>Stock Availability Analysis</span>
@@ -315,8 +315,8 @@ export default function DashboardPage() {
         </div>
 
         {/* Revenue & Expenses Financial Overview */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs lg:col-span-2">
-          <div className="flex items-center justify-between mb-4">
+        <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6 xl:col-span-2">
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-slate-900">
                 Revenue & Expenses Overview
@@ -353,10 +353,10 @@ export default function DashboardPage() {
       </div>
 
       {/* Recent Purchases, Recent Sales & Recent Invoices Tables */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 xl:grid-cols-2 xl:gap-6">
         {/* Recent Purchases */}
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-5">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
                 <Package className="w-4 h-4" />
@@ -419,7 +419,7 @@ export default function DashboardPage() {
 
         {/* Recent Sales */}
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-5">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <TrendingUp className="w-4 h-4" />
@@ -483,7 +483,7 @@ export default function DashboardPage() {
 
       {/* Recent Invoices Banner */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden mb-6">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-5">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
               <FileText className="w-4 h-4" />

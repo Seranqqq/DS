@@ -25,13 +25,13 @@ export default function Layout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="flex min-h-screen min-w-0 flex-col bg-slate-50 xl:flex-row">
       {/* Left Sidebar */}
       <Sidebar />
 
       {/* Responsive Main Content Area */}
-      <main className="flex-1 lg:pl-72 flex flex-col min-w-0 transition-all duration-300">
-        <div className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="flex min-w-0 flex-1 flex-col transition-all duration-300 xl:pl-72">
+        <div className="mx-auto w-full max-w-[1440px] min-w-0 flex-1 p-3 sm:p-4 md:p-6 2xl:p-8">
           {children}
         </div>
       </main>

@@ -12,11 +12,21 @@ html, body {
   min-height: 100%;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
+  min-width: 320px;
+  overflow-x: clip;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+main, section, article, form, table {
+  min-width: 0;
 }
 
 button, input, select, textarea {
@@ -25,6 +35,21 @@ button, input, select, textarea {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+input, select, textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  button {
+    min-height: 44px;
+  }
 }
 
 table {

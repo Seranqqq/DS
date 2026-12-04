@@ -8,6 +8,11 @@ export const metadata = {
   description: "Professional Sawwood Timber & Wooden Logs Management Web Application",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">

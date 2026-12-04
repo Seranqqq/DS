@@ -8,7 +8,7 @@ import { Customer, Purchase, Sale } from "../../lib/types";
 import { describeFirebaseError } from "../../lib/errors";
 import { useLoading } from "../../context/LoadingProvider";
 
-const field = "rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all font-medium";
+const field = "min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all font-medium";
 
 export default function CustomersPage() {
   const { setPageReady } = useLoading();
@@ -56,7 +56,7 @@ export default function CustomersPage() {
     <Layout>
       <Header title="Customers" subtitle="Unified records and transaction history" />
       {error && <p role="alert" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 font-medium">{error}</p>}
-      <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row shadow-xs">
+      <div className="mb-5 flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:flex-row sm:p-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-3 text-slate-400" size={17} />
           <input
@@ -66,7 +66,7 @@ export default function CustomersPage() {
             placeholder="Search name or mobile number"
           />
         </div>
-        <select className={field} value={filter} onChange={e => setFilter(e.target.value)}>
+        <select className={`${field} w-full sm:w-48`} value={filter} onChange={e => setFilter(e.target.value)}>
           <option>All</option>
           <option>Purchase</option>
           <option>Sales</option>
@@ -120,7 +120,7 @@ export default function CustomersPage() {
       </div>
       {selected && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4">
-          <div className="my-auto max-h-[90vh] w-full max-w-2xl overflow-auto rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6">
             <div className="flex justify-between">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">{selected.name}</h2>
@@ -132,7 +132,7 @@ export default function CustomersPage() {
             {histP.length ? (
               <ul className="mt-2 divide-y rounded-xl border border-slate-200">
                 {histP.map(p => (
-                  <li key={p.id} className="flex justify-between p-3 text-sm">
+                  <li key={p.id} className="flex flex-wrap justify-between gap-2 p-3 text-sm">
                     <span>{p.purchaseDate} · {p.quantity} logs</span>
                     <b className="font-semibold text-slate-900">₹{p.totalAmount.toLocaleString("en-IN")}</b>
                   </li>
@@ -145,7 +145,7 @@ export default function CustomersPage() {
             {histS.length ? (
               <ul className="mt-2 divide-y rounded-xl border border-slate-200">
                 {histS.map(s => (
-                  <li key={s.id} className="flex justify-between p-3 text-sm">
+                  <li key={s.id} className="flex flex-wrap justify-between gap-2 p-3 text-sm">
                     <span>{s.saleDate} · {s.quantity} logs</span>
                     <b className="font-semibold text-slate-900">₹{s.totalAmount.toLocaleString("en-IN")}</b>
                   </li>

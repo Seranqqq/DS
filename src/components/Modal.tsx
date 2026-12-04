@@ -22,16 +22,16 @@ export default function Modal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="flex min-h-screen items-center justify-center p-4 text-center sm:p-0">
+      <div className="flex min-h-[100dvh] items-center justify-center p-3 text-center sm:p-4">
         <div
           className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
           onClick={onClose}
         />
 
         <div
-          className={`relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full ${maxWidth} border border-slate-200/80 animate-in fade-in zoom-in-95 duration-200`}
+          className={`relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white text-left shadow-2xl transition-all ${maxWidth} animate-in fade-in zoom-in-95 duration-200`}
         >
-          <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <div className="flex shrink-0 items-center justify-between border-b border-slate-100 bg-slate-50/50 p-4 sm:p-6">
             <div>
               <h3 className="text-base font-bold text-slate-900">{title}</h3>
               {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
@@ -44,7 +44,7 @@ export default function Modal({
             </button>
           </div>
 
-          <div className="p-6 max-h-[calc(85vh-120px)] overflow-y-auto">{children}</div>
+          <div className="min-h-0 overflow-y-auto p-4 sm:p-6">{children}</div>
         </div>
       </div>
     </div>

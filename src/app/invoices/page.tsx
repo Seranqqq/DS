@@ -163,7 +163,7 @@ export default function InvoicesPage() {
       {success && !selected && !share && <p role="status" className="mb-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700 font-medium">{success}</p>}
       
       <section>
-        <div className="mb-4 flex items-end justify-between">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-lg font-bold text-slate-900">Issue Invoice</h2>
             <p className="mt-1 text-sm text-slate-500">Choose a sales customer to prepare an invoice.</p>
@@ -290,7 +290,7 @@ export default function InvoicesPage() {
 
       {selected && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4">
-          <div className="my-auto w-full max-w-xl rounded-2xl bg-white shadow-2xl">
+          <div className="my-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
             <div className="flex justify-between border-b p-5">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">Create invoice</h2>
@@ -298,7 +298,8 @@ export default function InvoicesPage() {
               </div>
               <button onClick={() => setSelected(null)}><X className="text-slate-400 hover:text-slate-600" /></button>
             </div>
-            <div className="grid gap-4 p-5 sm:grid-cols-2">
+            <div className="min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5">
+              <div className="grid gap-4 sm:grid-cols-2">
               <label className="sm:col-span-2">
                 <span className="mb-1 block text-xs font-semibold text-slate-600">Related sales transaction *</span>
                 <select className={field} value={saleId} onChange={e => { setSaleId(e.target.value); generateNextInvoiceNumber().then(setNumber); }}>
@@ -353,8 +354,9 @@ export default function InvoicesPage() {
                 </select>
               </label>
               {error && <p className="sm:col-span-2 rounded-lg bg-rose-50 p-3 text-sm text-rose-700 font-medium">{error}</p>}
+              </div>
             </div>
-            <div className="flex justify-end gap-2 border-t bg-slate-50 p-4">
+            <div className="flex shrink-0 justify-end gap-2 border-t bg-slate-50 p-3 sm:p-4">
               <button onClick={() => setSelected(null)} className="rounded-xl border bg-white px-4 py-2 text-sm font-medium hover:bg-slate-50">Cancel</button>
               <button onClick={save} disabled={saving || !sale} className="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 transition-colors">
                 {saving ? "Saving…" : "Save invoice"}
@@ -366,7 +368,7 @@ export default function InvoicesPage() {
 
       {share && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6">
             <div className="flex justify-between">
               <div>
                 <h2 className="font-bold text-slate-900">Share invoice via WhatsApp</h2>
@@ -390,8 +392,8 @@ export default function InvoicesPage() {
       )}
 
       {view && !selected && (
-        <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5 shadow-lg">
-          <span className="px-2 py-1 text-sm font-mono font-semibold text-blue-600">{view.invoiceNumber}</span>
+        <div className="fixed bottom-3 left-3 right-3 z-40 flex max-w-[calc(100vw-1.5rem)] items-center justify-between gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg sm:bottom-4 sm:left-auto sm:right-4 sm:justify-start sm:gap-2 sm:p-2.5">
+          <span className="min-w-0 truncate px-1 py-1 text-sm font-mono font-semibold text-blue-600 sm:px-2">{view.invoiceNumber}</span>
           <button title="Download PDF" onClick={() => { void runWithLoader("money", "Preparing invoice download…", () => downloadInvoicePDF(view)).catch(e => setError(e.message || "Could not download invoice PDF")); }} className="rounded-lg bg-blue-600 p-2 text-white hover:bg-blue-700 transition-colors"><Download size={16} /></button>
           <button title="Print" onClick={() => { void runWithLoader("money", "Preparing invoice for printing…", () => printInvoicePDF(view)).catch(e => setError(e.message || "Could not prepare invoice for printing")); }} className="rounded-lg bg-slate-800 p-2 text-white hover:bg-slate-900 transition-colors"><Printer size={16} /></button>
           <button onClick={() => setView(null)} className="p-2 text-slate-400 hover:text-slate-600"><X size={16} /></button>
